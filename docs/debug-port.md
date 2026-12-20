@@ -1,3 +1,9 @@
+---
+description: debug-port 调试助手全局约定：取调试界面地址(gui_url)、操作调试机、串口与板子
+alwaysApply: true
+enabled: true
+---
+
 # debug-port 调试助手（全局约定）
 
 本机装有 debug-port 调试助手，其 MCP 服务名为 `debug-port`，

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "debug-port": {
+      "command": "/home/ghq/.local/bin/debug-port",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
