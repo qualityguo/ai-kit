@@ -31,13 +31,16 @@ link_dir "$KIT/skills" "$HOME/.workbuddy/skills"   # WorkBuddy
 echo "[2/3] OpenCode 全局配置（skills 数组 + instructions + MCP）"
 link_dir "$KIT/config/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
 
-echo "[3/3] debug-port 二进制 -> 用户态 bin（PATH 标准位置）"
+echo "[3/3] debug-port 二进制（~/.local/bin，PATH 内）"
 DEBUG_PORT_DIR="${DEBUG_PORT_DIR:-$HOME/debug-port}"
-if [ -x "$DEBUG_PORT_DIR/bin/debug-port" ]; then
+if [ -f "$HOME/.local/bin/debug-port" ] && [ ! -L "$HOME/.local/bin/debug-port" ]; then
+  echo "  已有真实安装: $HOME/.local/bin/debug-port（由 debug-port 仓库的 just artifact 维护，跳过）"
+elif [ -x "$DEBUG_PORT_DIR/bin/debug-port" ]; then
+  echo "  无真实安装，回退为 symlink -> checkout 产物"
   link_dir "$DEBUG_PORT_DIR/bin/debug-port" "$HOME/.local/bin/debug-port"
 else
-  echo "  跳过: 未找到 $DEBUG_PORT_DIR/bin/debug-port（可用 DEBUG_PORT_DIR=... 指定 checkout 位置）"
-  echo "  注意: config/opencode.jsonc 里的 MCP command 指向 ~/.local/bin/debug-port，缺失时 MCP 不可用"
+  echo "  跳过: 无已安装二进制，也无 $DEBUG_PORT_DIR checkout"
+  echo "  在 debug-port 仓库里跑 just artifact 即可安装（CI 产物直装用户态 bin）"
 fi
 
 echo
