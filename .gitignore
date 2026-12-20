@@ -1,0 +1,4 @@
+# WorkBuddy 等应用会往 skills 根目录写内部状态文件
+.*migration*.json
+# skills CLI 管理器的锁文件（在 ~/.agents/ 下，防误提交）
+.skill-lock.json
