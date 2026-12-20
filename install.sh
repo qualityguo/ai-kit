@@ -40,7 +40,9 @@ elif [ -x "$DEBUG_PORT_DIR/bin/debug-port" ]; then
   link_dir "$DEBUG_PORT_DIR/bin/debug-port" "$HOME/.local/bin/debug-port"
 else
   echo "  跳过: 无已安装二进制，也无 $DEBUG_PORT_DIR checkout"
-  echo "  在 debug-port 仓库里跑 just artifact 即可安装（CI 产物直装用户态 bin）"
+  echo "  安装方式（二选一）:"
+  echo "    a) debug-port 仓库里跑 just artifact"
+  echo "    b) 免 clone 直装: curl -fsSL https://raw.githubusercontent.com/qualityguo/debug-port/main/scripts/install.sh | bash"
 fi
 
 echo
