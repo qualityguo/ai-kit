@@ -6,7 +6,7 @@
     "servers": {
       "debug-port": {
         "type": "local",
-        "command": ["/home/ghq/debug-port/bin/debug-port", "mcp"],
+        "command": ["/home/ghq/.local/bin/debug-port", "mcp"],
         "disabled": false
       }
     }

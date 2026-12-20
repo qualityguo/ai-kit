@@ -9,7 +9,7 @@ ai-kit/
 ├── skills/                  ← 唯一事实源：33 个 skill（SKILL.md 开放格式）
 ├── config/opencode.jsonc    ← OpenCode 全局配置（skills 数组 + instructions + MCP）
 ├── docs/debug-port.md       ← debug-port 调试助手全局约定（被 opencode.jsonc 引用）
-├── install.sh               ← 一键分发（symlink，幂等）
+├── install.sh               ← 一键分发（symlink，幂等；含 debug-port -> ~/.local/bin）
 └── README.md
 ```
 
@@ -39,7 +39,7 @@ git clone <本仓库url> ~/ai-kit
 - **加新 skill**：放进 `skills/<name>/SKILL.md`（frontmatter 用 `name` + `description`），各工具自动发现，无需跑 install.sh（整目录 symlink）。
 - **更新**：一处 `git pull`，所有工具生效。
 - **项目级覆盖**：项目里建 `.agents/skills/`（跨工具互操作路径，OpenCode + ZCode 都认），用同名 ID 即可覆盖全局版。
-- **MCP**：统一改 `config/opencode.jsonc`。注意 `debug-port` 的 command 是绝对路径，跨机器需调整。
+- **MCP**：统一改 `config/opencode.jsonc`。`debug-port` 的 command 指向用户态标准位置 `~/.local/bin/debug-port`（install.sh 会自动把 checkout 里的二进制 symlink 过去，checkout 默认 `~/debug-port`，可用 `DEBUG_PORT_DIR=...` 指定）。
 
 ## 跨工具注意事项
 
